@@ -1,0 +1,36 @@
+# .htaccess untuk public_html/ di Hostinger
+# Mengatur routing agar Next.js Static Export berjalan dengan benar
+
+Options -MultiViews
+Options -Indexes
+
+# Redirect HTTP ke HTTPS (aktifkan setelah SSL terpasang)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+RewriteEngine On
+
+# Jangan proses folder api/ — biarkan PHP handle
+RewriteRule ^api/ - [L]
+
+# Jangan proses folder uploads/ — file statis
+RewriteRule ^uploads/ - [L]
+
+# Untuk file yang ada secara fisik (JS, CSS, gambar, dll) — sajikan langsung
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Semua route lain → Next.js static export menggunakan trailingSlash
+# Coba tambahkan /index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+[^/])$ /$1/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME}/index.html -f
+RewriteRule ^(.*)/$ $1/index.html [L]
+
+# Fallback ke root index.html
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ /index.html [L]

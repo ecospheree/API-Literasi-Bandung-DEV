@@ -1,0 +1,16 @@
+.admin-container { padding: 8rem 2rem 2rem 2rem; max-width: 1000px; margin: 0 auto; min-height: 80vh; }
+.admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.admin-title { font-size: 2rem; color: var(--navy); font-weight: 700; }
+.admin-card { background: white; border-radius: 12px; padding: 2rem; box-shadow: 0 4px 20px rgba(0,0,0,0.05); max-width: 500px; margin: 0 auto; }
+.admin-card--wide { max-width: 100%; }
+.admin-form { display: flex; flex-direction: column; gap: 1rem; }
+.admin-input { padding: 0.75rem; border: 1px solid #e2e8f0; border-radius: 8px; font-family: inherit; width: 100%; }
+.admin-btn { background: #3b82f6; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.5); }
+.admin-btn:hover { background: #2563eb; transform: translateY(-1px); box-shadow: 0 6px 8px -1px rgba(59, 130, 246, 0.6); }
+.admin-btn:disabled { background: #94a3b8; cursor: not-allowed; transform: none; box-shadow: none; }
+.admin-btn--danger { background: #ef4444; }
+.admin-btn--danger:hover { background: #dc2626; }
+.admin-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+.admin-table th, .admin-table td { padding: 1rem; text-align: left; border-bottom: 1px solid #e2e8f0; }
+.admin-table th { background: #f8fafc; font-weight: 600; color: #475569; }
+.error-msg { color: #ef4444; font-size: 0.875rem; }
